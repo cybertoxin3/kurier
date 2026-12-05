@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Курьер: Невский проспект</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2430; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; user-select: none; -webkit-user-select: none; }
+  #game { display: block; width: 100vw; height: 100vh; }
+
+  #hud { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; padding: 14px 18px; pointer-events: none; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.6); }
+  .stat { background: rgba(20,24,32,.55); border-radius: 12px; padding: 8px 14px; margin-right: 8px; display: inline-block; }
+  .stat b { font-size: 26px; display: block; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 12px; opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
+  .stat.orders b { color: #ffd21f; }
+
+  .screen { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 16px;
+            background: radial-gradient(ellipse at center, rgba(15,20,30,.55), rgba(10,12,18,.88)); }
+  .screen.show { display: flex; }
+  .card { background: rgba(255,255,255,.96); border-radius: 22px; padding: 28px 32px; max-width: 460px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .card h1 { margin: 0; font-size: 40px; letter-spacing: .02em; color: #1d1d1f; }
+  .card h2 { margin: 4px 0 14px; font-weight: 500; color: #555; font-size: 17px; }
+  .card img { height: 150px; margin: 4px 0 8px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.3)); }
+  .keys { text-align: left; font-size: 14px; color: #333; margin: 6px auto 18px; display: inline-block; line-height: 1.75; }
+  button { font: inherit; font-size: 20px; font-weight: 700; background: #ffd21f; color: #1d1d1f; border: 0; border-radius: 14px; padding: 13px 34px; cursor: pointer; box-shadow: 0 4px 0 #c99f00; }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c99f00; }
+  .result { display: flex; justify-content: center; gap: 12px; margin: 10px 0 20px; }
+  .result div { background: #f3f3f5; border-radius: 12px; padding: 10px 14px; min-width: 96px; }
+  .result b { display: block; font-size: 26px; }
+  .result span { font-size: 12px; color: #666; }
+  .new-record { color: #e0262f; font-weight: 700; margin-bottom: 8px; display: none; }
+  .hint { font-size: 13px; color: #888; margin-top: 12px; }
+  #pauseNote { position: fixed; left: 50%; top: 45%; transform: translate(-50%,-50%); color: #fff; font-size: 34px; font-weight: 800; display: none; text-shadow: 0 3px 8px rgba(0,0,0,.6); }
+  [hidden] { display: none !important; }
+  #hud { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+  .hud-status { flex-basis: 100%; }
+  .hud-status > div { display: table; margin-bottom: 4px; padding: 3px 8px; border-radius: 8px; background: rgba(20,24,32,.65); }
+  .screen { overflow-y: auto; padding: 12px; }
+  .card { flex-shrink: 0; margin: auto; padding: 18px clamp(14px, 5vw, 28px); }
+  .card h1 { font-size: clamp(24px, 6vw, 34px); line-height: 1.1; }
+  .card img { display: block; height: clamp(55px, 12vh, 110px); margin: 8px auto 0; }
+  .keys { margin: 4px 0; line-height: 1.45; }
+  .result { gap: 6px; margin: 8px 0 14px; }
+  .result div { min-width: 0; padding: 7px 9px; flex: 1; }
+  .result b { overflow-wrap: anywhere; }
+  .actions { display: grid; gap: 8px; }
+  button { font-size: 16px; padding: 11px 12px; min-height: 44px; }
+  button.secondary { background: #eee; box-shadow: 0 3px 0 #ccc; }
+  button:disabled { background: #ddd; box-shadow: none; color: #555; cursor: default; transform: none; }
+  .hint { color: #555; margin: 4px 0 8px; }
+  .hearts { color: #bd242c; font-size: 22px; letter-spacing: 3px; }
+  .hud-status .hearts { color: #ff9398; }
+  .delivery { font-size: 13px; margin: 3px 0 8px; font-variant-numeric: tabular-nums; }
+  .customer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; }
+  select { font: inherit; padding: 6px; }
+  .banner { padding: 8px; margin: 8px 0; background: #fff1b1; border-radius: 10px; font-size: 14px; }
+  .shop-top { display: flex; align-items: center; gap: 10px; text-align: left; }
+  .coupon { text-align: left; border-radius: 12px; background: #fff5cc; padding: 10px 12px; margin: 8px 0; }
+  .coupon.locked, .coupon.owned { background: #ececef; }
+  .coupon p, .coupon h3 { margin: 4px 0; }
+  .coupon h3 { font-size: 16px; }
+  .coupon button { width: 100%; margin-top: 4px; }
+  .coupon progress { width: 100%; accent-color: #ac8700; }
+  .coupon .purchased { color: #176533; font-weight: 700; }
+  #shop h2 { margin-top: 16px; }
+  #demo { position: fixed; bottom: 6px; right: 6px; z-index: 2; }
+  #demo summary { margin-left: auto; width: 32px; border-radius: 8px; background: #1b2430; color: white; text-align: center; padding: 4px; cursor: pointer; list-style: none; }
+  #demo summary::-webkit-details-marker { display: none; }
+  #demo .actions { background: #fff; border-radius: 12px; padding: 8px; margin-top: 4px; box-shadow: 0 4px 20px #0007; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div>
+    <div class="stat"><span>Очки</span><b id="score">0</b></div>
+    <div class="stat orders"><span>Заказы</span><b id="orders">0</b></div>
+  </div>
+  <div><div class="stat"><span>Рекорд</span><b id="best">0</b></div></div>
+  <div class="hud-status">
+    <div class="hearts" id="hudLives" hidden></div>
+    <div class="delivery" id="hudDelivery" hidden></div>
+  </div>
+</div>
+<div id="pauseNote">Пауза</div>
+
+<div class="screen show" id="menu">
+  <div class="card">
+    <div class="hearts" id="menuLives"></div>
+    <div class="delivery" id="menuDelivery" role="status"></div>
+    <h1>Собери заказы — обменяй на купон</h1>
+    <img id="menuImg" alt="">
+    <div class="keys">Свайпай между полосами<br>Объезжай трамваи и машины<br>3 попытки — новые через 1 час</div>
+    <div class="result">
+      <div><b id="menuBalance">0</b><span>Баланс заказов</span></div>
+      <div><b id="menuBest">0</b><span>Рекорд очков</span></div>
+    </div>
+    <div class="actions">
+      <button id="startBtn" disabled>Играть</button>
+      <p class="hint" id="startReason" role="status" hidden></p>
+      <button class="secondary" id="practiceBtn" disabled>Играть без награды</button>
+      <button class="secondary" id="shopBtn">Магазин купонов</button>
+    </div>
+    <label class="customer">Статус клиента
+      <select id="customerStatus">
+        <option value="regular">Постоянный клиент</option>
+        <option value="returning">Давно не заказывал</option>
+      </select>
+    </label>
+    <p class="banner" id="trialBanner" hidden>Мы скучали! 3 бесплатные попытки до заказа</p>
+  </div>
+</div>
+
+<div class="screen" id="over">
+  <div class="card">
+    <div class="hearts" id="finalLives" hidden></div>
+    <h1 id="finalTitle">Авария!</h1>
+    <div class="new-record" id="newRecord">Новый рекорд!</div>
+    <p>Собрано заказов за забег: <strong id="fOrders">0</strong></p>
+    <p>Всего в балансе: <strong id="fBalance">0</strong></p>
+    <div class="result">
+      <div><b id="fTime">00:00</b><span>Время</span></div>
+      <div><b id="fScore">0</b><span>Очки</span></div>
+      <div><b id="fBest">0</b><span>Рекорд</span></div>
+    </div>
+    <p class="banner" id="couponHint" hidden>Хватает на купон! Зайдите в магазин</p>
+    <p class="hint" id="finalReason" hidden></p>
+    <div class="actions">
+      <button id="againBtn">Играть ещё</button>
+      <button id="againPracticeBtn" hidden>Играть без награды</button>
+      <button class="secondary" id="finalShopBtn">В магазин</button>
+      <button class="secondary" id="homeBtn">На главный экран</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="shop">
+  <div class="card">
+    <div class="shop-top">
+      <button class="secondary" id="shopBack">Назад</button>
+      <h1>Магазин купонов</h1>
+    </div>
+    <p>Баланс заказов: <strong id="shopBalance">0</strong></p>
+    <p class="hint">Купон можно использовать при следующем заказе. На один заказ действует один купон.</p>
+    <p class="banner" id="shopNotice" role="status" hidden></p>
+    <div id="couponCards"></div>
+    <h2>Мои купоны</h2>
+    <div id="ownedCoupons"></div>
+    <p class="hint" id="shopRefresh"></p>
+    <p class="hint" id="shopSoldOut" hidden>Вы купили все купоны, новые появятся после обновления</p>
+  </div>
+</div>
+
+<details id="demo">
+  <summary aria-label="Тестовая панель">⚙</summary>
+  <div class="actions">
+    <button id="demoOrder">Оформить тестовый заказ</button>
+    <button id="demoArrival">Курьер приехал</button>
+    <button id="demoBalance">Добавить 10 заказов</button>
+    <button id="demoShop">Сбросить магазин</button>
+    <button id="demoReset">Сбросить все данные</button>
+  </div>
+</details>
+
+<script src="js/three.min.js"></script>
+<script src="js/assets.js?v=4"></script>
+<script src="js/rewards.js?v=2"></script>
+<script src="js/game.js?v=20"></script>
+</body>
+</html>

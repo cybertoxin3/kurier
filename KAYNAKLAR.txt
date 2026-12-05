@@ -1,0 +1,59 @@
+KAYNAKLAR / ИСТОЧНИКИ
+
+Bina cepheleri Wikimedia Commons'tan alınmış, perspektifi düzeltilip kırpılmıştır (değiştirilmiş eserler).
+Lisanslar: CC BY / CC BY-SA — https://creativecommons.org/licenses/
+
+nv_008.jpg — Gostiny Dvor (Saint Petersburg)
+    Fotoğraf: Sergey A. Demidov · Lisans: CC BY 4.0
+    https://commons.wikimedia.org/wiki/File:20160724_Saint_Petersburg_trip_036.jpg
+nv_018.jpg — Mertens Trade House in Saint Petersburg (Nevsky Prospekt, 21)
+    Fotoğraf: GAlexandrova · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:520._St._Petersburg._Nevsky_Prospect,_21.jpg
+nv_029.jpg — Passage department store (Saint Petersburg)
+    Fotoğraf: Helvin spb · Lisans: CC BY-SA 3.0
+    https://commons.wikimedia.org/wiki/File:Newskij_48_fasad.jpg
+nv_030.jpg — Grand Hotel Europe
+    Fotoğraf: GAlexandrova · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:016._%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3._%D0%93%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0_%22%D0%95%D0%B2%D1%80%D0%BE%D0%BF%D0%B5%D0%B5%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%22._%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D1%80.,_36.JPG
+nv_038.jpg — Stroganov Palace
+    Fotoğraf: Александровы АГ · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:0281Ca._Stroganov_Palace_in_St._Petersburg.jpg
+nv_077.jpg — Nevsky 23
+    Fotoğraf: GAlexandrova · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:522._St._Petersburg._Nevsky_Prospect,_23.jpg
+nv_080.jpg — Nevsky 25
+    Fotoğraf: GAlexandrova · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:519._St._Petersburg._Nevsky_Prospekt,_25.jpg
+nv_089.jpg — Nevsky 44
+    Fotoğraf: Helvin spb · Lisans: CC BY-SA 3.0
+    https://commons.wikimedia.org/wiki/File:Newskij_44_fasad.jpg
+nv_095.jpg — Nevsky 46
+    Fotoğraf: Florstein (Telegram:WikiPhoto.Space) · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:Nevsky_Avenue_46.jpg
+nv_102.jpg — Nevsky 55
+    Fotoğraf: Екатерина Борисова · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_55_%D0%BD%D0%BE%D0%B2%D0%BE%D0%B4%D0%B5%D0%BB.JPG
+nv_134.jpg — Nevsky 82
+    Fotoğraf: A.Savin · Lisans: CC BY-SA 3.0
+    https://commons.wikimedia.org/wiki/File:SPB_Newski_house_82.jpg
+nv_139.jpg — Nevsky 88
+    Fotoğraf: Schnittchenfan · Lisans: CC BY-SA 3.0
+    https://commons.wikimedia.org/wiki/File:On_Newskij_Prospekt_-_panoramio.jpg
+nv_145.jpg — Nevsky 94
+    Fotoğraf: Никонико962 · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%B4%D0%BE%D0%BC_%D0%9A.%D0%AF._%D0%9A%D1%80%D1%8E%D0%B3%D0%B5%D1%80_%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_94_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3_2026_01.jpg
+nv_147.jpg — Nevsky 94
+    Fotoğraf: Екатерина Борисова · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D1%80._94.jpg
+nv_149.jpg — Nevsky 104
+    Fotoğraf: GAlexandrova · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:4569-2._St._Petersburg._Nevsky_Prospect,_104.jpg
+nv_168.jpg — Building of Azov Commercial Bank (Russian-Asian Bank) - Nevsky, 62
+    Fotoğraf: A.Savin · Lisans: CC BY-SA 3.0
+    https://commons.wikimedia.org/wiki/File:Spb_06-2012_Nevsky_various_01.jpg
+nv_172.jpg — Nevsky 60 - Aurora cinema
+    Fotoğraf: GAlexandrova · Lisans: CC BY-SA 4.0
+    https://commons.wikimedia.org/wiki/File:352._St._Petersburg._Nevsky_prospect,_60.jpg
+
+Kurye, tramvaylar ve gökyüzü fotoğrafları: kullanıcının kendi 'картины' klasörü.
+3D kütüphanesi: three.js r158 (MIT lisansı) — https://threejs.org
