@@ -9,9 +9,9 @@ const rewards = (() => {
   const SHOP_PERIOD = SHOP_REFRESH_DAYS * DAY;
   const STORAGE_KEY = 'kurier_nevsky_rewards';
   const coupons = [
-    { id: 'discount10', cost: 10, title: 'Скидка 10% на заказ' },
-    { id: 'delivery', cost: 20, title: 'Бесплатная доставка' },
-    { id: 'discount20', cost: 50, title: 'Скидка 20% на заказ' },
+    { id: 'delivery', cost: 500, title: 'Бесплатная доставка' },
+    { id: 'discount10', cost: 700, title: 'Скидка 10% на заказ' },
+    { id: 'discount20', cost: 1000, title: 'Скидка 20% на заказ' },
   ];
 
   const $ = id => document.getElementById(id);
@@ -322,7 +322,7 @@ const rewards = (() => {
         if (run) hooks.arrive();
       }
     });
-    demo('demoBalance', () => { data.balance += 10; });
+    demo('demoBalance', () => { data.balance += 100; });
     demo('demoShop', () => {
       data.refreshAt = Date.now();
       refreshShop();
